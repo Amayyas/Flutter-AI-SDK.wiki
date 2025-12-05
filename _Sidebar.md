@@ -45,4 +45,3 @@
 * [FAQ](FAQ)
 * [Contributing](Contributing)
 * [Changelog](Changelog)
-* [License](License)
