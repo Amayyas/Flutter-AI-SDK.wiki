@@ -12,7 +12,7 @@ final ai = FlutterAI(
   provider: AIProvider.openai,
   config: AIConfig(
     apiKey: 'your-api-key',
-    model: 'gpt-4-turbo',
+    model: 'gpt-5.5',
   ),
 );
 ```
@@ -61,7 +61,7 @@ Future<void> main() async {
     provider: AIProvider.openai,
     config: AIConfig(
       apiKey: 'your-api-key',
-      model: 'gpt-4-turbo',
+      model: 'gpt-5.5',
       temperature: 0.7,
       systemPrompt: 'You are a helpful assistant.',
     ),
@@ -95,7 +95,7 @@ final ai = FlutterAI(
   provider: AIProvider.openai,
   config: AIConfig(
     apiKey: 'your-openai-key',
-    model: 'gpt-4-turbo', // or 'gpt-4', 'gpt-3.5-turbo'
+    model: 'gpt-5.5', // or 'gpt-5.4', 'gpt-5.4-mini'
   ),
 );
 ```
@@ -107,7 +107,7 @@ final ai = FlutterAI(
   provider: AIProvider.anthropic,
   config: AIConfig(
     apiKey: 'your-anthropic-key',
-    model: 'claude-3-5-sonnet-latest', // or 'claude-3-opus', 'claude-3-haiku'
+    model: 'claude-opus-4-8', // or 'claude-opus-4-8', 'claude-haiku-4-5'
   ),
 );
 ```
@@ -119,7 +119,7 @@ final ai = FlutterAI(
   provider: AIProvider.googleAI,
   config: AIConfig(
     apiKey: 'your-google-key',
-    model: 'gemini-1.5-pro', // or 'gemini-1.5-flash'
+    model: 'gemini-3.5-flash', // or 'gemini-3.5-flash'
   ),
 );
 ```

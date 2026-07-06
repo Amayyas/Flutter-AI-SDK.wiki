@@ -219,7 +219,7 @@ class _ImageChatWidgetState extends State<ImageChatWidget> {
     provider: AIProvider.openai,
     config: AIConfig(
       apiKey: 'your-key',
-      model: 'gpt-4-turbo',
+      model: 'gpt-5.5',
     ),
   );
   

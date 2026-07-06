@@ -49,9 +49,9 @@ The model to use. If not specified, uses provider's default.
 
 | Provider | Default Model |
 |----------|---------------|
-| OpenAI | `gpt-3.5-turbo` |
-| Anthropic | `claude-3-sonnet-20240229` |
-| Google AI | `gemini-1.0-pro` |
+| OpenAI | `gpt-5.4-mini` |
+| Anthropic | `claude-sonnet-5` |
+| Google AI | `gemini-3.1-flash-lite` |
 
 ---
 
@@ -281,13 +281,13 @@ AIConfig copyWith({
 ```dart
 final baseConfig = AIConfig(
   apiKey: 'key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   temperature: 0.7,
 );
 
 // Create variations
 final creativeConfig = baseConfig.copyWith(temperature: 1.2);
-final fastConfig = baseConfig.copyWith(model: 'gpt-3.5-turbo');
+final fastConfig = baseConfig.copyWith(model: 'gpt-5.4-mini');
 ```
 
 ---
@@ -307,7 +307,7 @@ final config = AIConfig(
 ```dart
 final config = AIConfig(
   apiKey: 'your-api-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   maxTokens: 2000,
   temperature: 0.7,
   topP: 0.9,
@@ -329,7 +329,7 @@ final config = AIConfig(
 ```dart
 final codeConfig = AIConfig(
   apiKey: 'key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   temperature: 0.0,  // Deterministic
   maxTokens: 2000,
   stopSequences: ['```\n\n'],
@@ -347,7 +347,7 @@ You are a code generator.
 ```dart
 final creativeConfig = AIConfig(
   apiKey: 'key',
-  model: 'claude-3-5-sonnet-latest',
+  model: 'claude-opus-4-8',
   temperature: 1.0,
   topP: 0.95,
   maxTokens: 4000,
@@ -360,7 +360,7 @@ final creativeConfig = AIConfig(
 ```dart
 final jsonConfig = AIConfig(
   apiKey: 'key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   temperature: 0.3,
   responseFormat: ResponseFormat.jsonObject,
   systemPrompt: '''

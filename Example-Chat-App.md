@@ -88,11 +88,11 @@ class _ChatScreenState extends State<ChatScreen> {
   String _getDefaultModel(AIProvider provider) {
     switch (provider) {
       case AIProvider.openai:
-        return 'gpt-4-turbo';
+        return 'gpt-5.5';
       case AIProvider.anthropic:
-        return 'claude-3-5-sonnet-latest';
+        return 'claude-opus-4-8';
       case AIProvider.googleAI:
-        return 'gemini-1.5-pro';
+        return 'gemini-3.5-flash';
     }
   }
 

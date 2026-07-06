@@ -24,7 +24,7 @@ final ai = FlutterAI(
   provider: AIProvider.openai,
   config: AIConfig(
     apiKey: 'your-api-key',
-    model: 'gpt-4-turbo',
+    model: 'gpt-5.5',
     temperature: 0.7,
     maxTokens: 1000,
     systemPrompt: 'You are a helpful assistant.',
@@ -159,7 +159,7 @@ Future<void> main() async {
     provider: AIProvider.openai,
     config: AIConfig(
       apiKey: 'your-api-key',
-      model: 'gpt-4-turbo',
+      model: 'gpt-5.5',
       temperature: 0.7,
       systemPrompt: 'You are a helpful assistant.',
     ),

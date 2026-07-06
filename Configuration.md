@@ -7,7 +7,7 @@ The `AIConfig` class provides comprehensive configuration options for AI request
 ```dart
 final config = AIConfig(
   apiKey: 'your-api-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
 );
 ```
 
@@ -18,7 +18,7 @@ final config = AIConfig(
 | Parameter | Type | Description | Default |
 |-----------|------|-------------|---------|
 | `apiKey` | `String` | **Required.** API key for authentication | - |
-| `model` | `String?` | Model to use (e.g., 'gpt-4', 'claude-3-opus') | Provider default |
+| `model` | `String?` | Model to use (e.g., 'gpt-5.5', 'claude-opus-4-8') | Provider default |
 | `systemPrompt` | `String?` | System instructions for the AI | `null` |
 | `maxTokens` | `int?` | Maximum tokens to generate | `null` |
 
@@ -61,7 +61,7 @@ final config = AIConfig(
 ```dart
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   temperature: 0.3,  // More deterministic
   maxTokens: 500,    // Concise responses
   systemPrompt: 'You are a helpful coding assistant. Be concise and accurate.',
@@ -73,7 +73,7 @@ final config = AIConfig(
 ```dart
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'claude-3-5-sonnet-latest',
+  model: 'claude-opus-4-8',
   temperature: 1.2,  // More creative
   topP: 0.95,
   systemPrompt: 'You are a creative storyteller with a vivid imagination.',
@@ -85,7 +85,7 @@ final config = AIConfig(
 ```dart
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   temperature: 0.0,  // Deterministic
   maxTokens: 2000,
   stopSequences: ['```\n\n'],  // Stop after code block
@@ -98,7 +98,7 @@ final config = AIConfig(
 ```dart
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   responseFormat: ResponseFormat.jsonObject,
   systemPrompt: 'Always respond with valid JSON.',
 );
@@ -109,7 +109,7 @@ final config = AIConfig(
 ```dart
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   timeout: Duration(seconds: 120),
   baseUrl: 'https://your-proxy.com/v1',
   headers: {
@@ -125,7 +125,7 @@ Use `copyWith` to create modified configurations:
 ```dart
 final baseConfig = AIConfig(
   apiKey: 'your-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   temperature: 0.7,
 );
 
@@ -137,7 +137,7 @@ final creativeConfig = baseConfig.copyWith(
 
 // Create a variation with different model
 final fastConfig = baseConfig.copyWith(
-  model: 'gpt-3.5-turbo',
+  model: 'gpt-5.4-mini',
   maxTokens: 500,
 );
 ```
@@ -157,25 +157,26 @@ final fastConfig = baseConfig.copyWith(
 
 | Model | Best For |
 |-------|----------|
-| `gpt-4-turbo` | Complex tasks, coding, analysis |
-| `gpt-4` | High accuracy, reasoning |
-| `gpt-3.5-turbo` | Fast, cost-effective tasks |
-| `gpt-4o` | Multimodal, latest capabilities |
+| `gpt-5.5` | Complex tasks, coding, analysis |
+| `gpt-5.4` | Affordable all-rounder, multimodal |
+| `gpt-5.4-mini` | Fast, cost-effective tasks |
+| `gpt-5.4-nano` | Lowest latency and cost |
 
 ### Anthropic
 
 | Model | Best For |
 |-------|----------|
-| `claude-3-5-sonnet-latest` | Balanced performance |
-| `claude-3-opus-latest` | Maximum capability |
-| `claude-3-haiku-latest` | Speed and efficiency |
+| `claude-opus-4-8` | Maximum capability |
+| `claude-sonnet-5` | Balanced performance, coding |
+| `claude-haiku-4-5` | Speed and efficiency |
 
 ### Google AI
 
 | Model | Best For |
 |-------|----------|
-| `gemini-1.5-pro` | Long context, complex tasks |
-| `gemini-1.5-flash` | Fast responses, efficiency |
+| `gemini-3.5-flash` | Fast responses, general use |
+| `gemini-3.1-pro-preview` | Long context, complex tasks |
+| `gemini-3.1-flash-lite` | High volume, lowest cost |
 
 ## Related
 

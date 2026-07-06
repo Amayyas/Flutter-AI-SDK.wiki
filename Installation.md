@@ -94,7 +94,7 @@ void main() {
   // If this compiles, the SDK is installed correctly
   final config = AIConfig(
     apiKey: 'test-key',
-    model: 'gpt-4-turbo',
+    model: 'gpt-5.5',
   );
   
   print('Flutter AI SDK installed successfully!');

@@ -10,9 +10,9 @@ Flutter AI SDK is a unified Dart/Flutter wrapper for integrating multiple AI API
 
 ### Which providers are supported?
 
-- **OpenAI** - GPT-4, GPT-3.5-turbo, GPT-4-turbo, GPT-4o
-- **Anthropic** - Claude 3 Opus, Sonnet, Haiku
-- **Google AI** - Gemini Pro, Gemini 1.5 Pro/Flash
+- **OpenAI** - GPT-5.5, GPT-5.4, GPT-5.4 mini/nano
+- **Anthropic** - Claude Opus 4.8, Sonnet 5, Haiku 4.5
+- **Google AI** - Gemini 3.5 Flash, Gemini 3.1 Pro/Flash-Lite
 
 ### Is it free to use?
 
@@ -214,18 +214,18 @@ It depends on your use case:
 
 | Use Case | Recommended |
 |----------|-------------|
-| Complex reasoning | GPT-4-turbo, Claude 3 Opus |
-| Fast responses | GPT-3.5-turbo, Claude 3 Haiku, Gemini Flash |
-| Long documents | Gemini 1.5 Pro (2M tokens) |
-| Code generation | GPT-4-turbo, Claude 3.5 Sonnet |
-| Cost-effective | GPT-3.5-turbo, Claude 3 Haiku |
+| Complex reasoning | GPT-5.5, Claude Opus 4.8 |
+| Fast responses | GPT-5.4-mini, Claude Haiku 4.5, Gemini 3.5 Flash |
+| Long documents | Claude Opus 4.8, Gemini 3 (1M tokens) |
+| Code generation | GPT-5.5, Claude Sonnet 5 |
+| Cost-effective | GPT-5.4-nano, Claude Haiku 4.5, Gemini 3.1 Flash-Lite |
 
 ### How do I specify a model?
 
 ```dart
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
 );
 ```
 
@@ -236,7 +236,7 @@ final config = AIConfig(
 ### How can I reduce latency?
 
 1. Use streaming for perceived faster responses
-2. Use faster models (GPT-3.5, Haiku, Flash)
+2. Use faster models (GPT-5.4-mini, Haiku, Flash)
 3. Reduce `maxTokens` when possible
 4. Use a region-close provider
 

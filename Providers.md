@@ -6,8 +6,8 @@ Flutter AI SDK supports multiple AI providers through a unified interface.
 
 ```dart
 enum AIProvider {
-  openai,    // OpenAI (GPT-4, GPT-3.5, etc.)
-  anthropic, // Anthropic (Claude 3)
+  openai,    // OpenAI (GPT-5.5, GPT-5.4, etc.)
+  anthropic, // Anthropic (Claude Opus, Sonnet, Haiku)
   googleAI,  // Google AI (Gemini)
 }
 ```
@@ -29,11 +29,11 @@ enum AIProvider {
 
 | Model | Context | Vision | Audio | Best For |
 |-------|---------|:------:|:-----:|----------|
-| `gpt-4-turbo` | 128K | ✅ | ❌ | Complex tasks |
-| `gpt-4o` | 128K | ✅ | ✅ | Multimodal |
-| `gpt-4o-mini` | 128K | ✅ | ✅ | Cost-effective |
-| `gpt-4` | 8K/32K | ❌ | ❌ | High accuracy |
-| `gpt-3.5-turbo` | 16K | ❌ | ❌ | Fast & cheap |
+| `gpt-5.5` | 400K | ✅ | ❌ | Complex tasks, coding |
+| `gpt-5.4` | 400K | ✅ | ✅ | Affordable all-rounder |
+| `gpt-5.4-mini` | 400K | ✅ | ✅ | Cost-effective |
+| `gpt-5.4-nano` | 400K | ✅ | ❌ | Fast & cheap |
+| `gpt-5.1` | 400K | ✅ | ❌ | Agentic coding |
 
 ### Usage
 
@@ -42,7 +42,7 @@ final ai = FlutterAI(
   provider: AIProvider.openai,
   config: AIConfig(
     apiKey: 'sk-...',
-    model: 'gpt-4-turbo',
+    model: 'gpt-5.5',
     temperature: 0.7,
     maxTokens: 1000,
   ),
@@ -76,10 +76,10 @@ final response = await ai.chatWithContent([
 
 | Model | Context | Vision | Best For |
 |-------|---------|:------:|----------|
-| `claude-3-5-sonnet-latest` | 200K | ✅ | Balanced |
-| `claude-3-opus-latest` | 200K | ✅ | Maximum capability |
-| `claude-3-sonnet-20240229` | 200K | ✅ | General use |
-| `claude-3-haiku-20240307` | 200K | ✅ | Speed & cost |
+| `claude-opus-4-8` | 1M | ✅ | Maximum capability |
+| `claude-sonnet-5` | 1M | ✅ | General use, coding |
+| `claude-sonnet-4-6` | 1M | ✅ | Previous generation |
+| `claude-haiku-4-5` | 200K | ✅ | Speed & cost |
 
 ### Usage
 
@@ -88,7 +88,7 @@ final ai = FlutterAI(
   provider: AIProvider.anthropic,
   config: AIConfig(
     apiKey: 'sk-ant-...',
-    model: 'claude-3-5-sonnet-latest',
+    model: 'claude-opus-4-8',
     systemPrompt: 'You are a helpful coding assistant.',
     maxTokens: 4096,
   ),
@@ -128,10 +128,9 @@ final response = await ai.chatWithContent([
 
 | Model | Context | Vision | Audio | Best For |
 |-------|---------|:------:|:-----:|----------|
-| `gemini-1.5-pro` | 2M | ✅ | ✅ | Long context |
-| `gemini-1.5-flash` | 1M | ✅ | ✅ | Speed |
-| `gemini-1.0-pro` | 32K | ❌ | ❌ | Legacy |
-| `gemini-1.0-pro-vision` | 16K | ✅ | ❌ | Legacy vision |
+| `gemini-3.5-flash` | 1M | ✅ | ✅ | Speed & quality |
+| `gemini-3.1-pro-preview` | 1M | ✅ | ✅ | Maximum capability |
+| `gemini-3.1-flash-lite` | 1M | ✅ | ❌ | Lowest cost |
 
 ### Usage
 
@@ -140,7 +139,7 @@ final ai = FlutterAI(
   provider: AIProvider.googleAI,
   config: AIConfig(
     apiKey: 'AIza...',
-    model: 'gemini-1.5-pro',
+    model: 'gemini-3.5-flash',
   ),
 );
 
@@ -157,7 +156,7 @@ final response = await ai.chatWithContent([
   const ImageContent.fromUrl('https://example.com/chart.png'),
 ]);
 
-// With audio (Gemini 1.5 only)
+// With audio (Gemini only)
 final audioBytes = await File('audio.mp3').readAsBytes();
 final response = await ai.chatWithContent([
   const TextContent('Transcribe this audio'),
@@ -181,9 +180,9 @@ AIConfig createConfig(AIProvider provider, String apiKey) {
   return AIConfig(
     apiKey: apiKey,
     model: switch (provider) {
-      AIProvider.openai => 'gpt-4-turbo',
-      AIProvider.anthropic => 'claude-3-5-sonnet-latest',
-      AIProvider.googleAI => 'gemini-1.5-pro',
+      AIProvider.openai => 'gpt-5.5',
+      AIProvider.anthropic => 'claude-opus-4-8',
+      AIProvider.googleAI => 'gemini-3.5-flash',
     },
     temperature: 0.7,
     maxTokens: 1000,
@@ -209,7 +208,7 @@ final anthropic = FlutterAI(
 ```dart
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'gpt-4-turbo',
+  model: 'gpt-5.5',
   responseFormat: ResponseFormat.jsonObject,
 );
 ```
@@ -220,7 +219,7 @@ final config = AIConfig(
 // Claude models excel at step-by-step reasoning
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'claude-3-opus-latest',
+  model: 'claude-opus-4-8-latest',
   systemPrompt: 'Think step by step before answering.',
 );
 ```
@@ -228,10 +227,10 @@ final config = AIConfig(
 ### Google AI: Long Context
 
 ```dart
-// Gemini 1.5 supports up to 2M tokens
+// Gemini 3 supports up to 1M tokens
 final config = AIConfig(
   apiKey: 'your-key',
-  model: 'gemini-1.5-pro',
+  model: 'gemini-3.5-flash',
   maxTokens: 8192,
 );
 

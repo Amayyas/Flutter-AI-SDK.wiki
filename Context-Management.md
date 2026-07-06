@@ -216,7 +216,7 @@ conversation.clear()        // Clear messages
 ### 1. Set Appropriate Limits
 
 ```dart
-// For GPT-4-turbo (128K context)
+// For gpt-5.5 (400K context)
 final context = ContextManager(
   maxTokens: 100000,      // Leave room
   reservedTokens: 4000,   // For response
@@ -294,7 +294,7 @@ Future<void> contextExample() async {
     provider: AIProvider.openai,
     config: AIConfig(
       apiKey: 'your-key',
-      model: 'gpt-4-turbo',
+      model: 'gpt-5.5',
     ),
     contextManager: contextManager,
   );

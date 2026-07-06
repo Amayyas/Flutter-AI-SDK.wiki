@@ -98,7 +98,7 @@ git push origin feature/your-feature-name
 ### Title
 
 Use a clear, descriptive title:
-- ✅ "Add support for Gemini 1.5 models"
+- ✅ "Add support for Gemini 3 models"
 - ✅ "Fix streaming error handling in Anthropic provider"
 - ❌ "Update code"
 - ❌ "Fix bug"

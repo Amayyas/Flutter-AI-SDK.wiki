@@ -38,28 +38,27 @@ class Usage {
 
 | Model | Context Window | Max Output |
 |-------|---------------|------------|
-| gpt-4-turbo | 128,000 | 4,096 |
-| gpt-4 | 8,192 | 8,192 |
-| gpt-4-32k | 32,768 | 32,768 |
-| gpt-3.5-turbo | 16,385 | 4,096 |
-| gpt-4o | 128,000 | 4,096 |
+| gpt-5.5 | 400,000 | 128,000 |
+| gpt-5.4 | 400,000 | 128,000 |
+| gpt-5.4-mini | 400,000 | 128,000 |
+| gpt-5.4-nano | 400,000 | 128,000 |
 
 ### Anthropic
 
 | Model | Context Window | Max Output |
 |-------|---------------|------------|
-| claude-3-opus | 200,000 | 4,096 |
-| claude-3-sonnet | 200,000 | 4,096 |
-| claude-3-haiku | 200,000 | 4,096 |
-| claude-3.5-sonnet | 200,000 | 8,192 |
+| claude-opus-4-8 | 1,000,000 | 128,000 |
+| claude-sonnet-5 | 1,000,000 | 128,000 |
+| claude-sonnet-4-6 | 1,000,000 | 128,000 |
+| claude-haiku-4-5 | 200,000 | 64,000 |
 
 ### Google AI
 
 | Model | Context Window | Max Output |
 |-------|---------------|------------|
-| gemini-1.5-pro | 2,000,000 | 8,192 |
-| gemini-1.5-flash | 1,000,000 | 8,192 |
-| gemini-1.0-pro | 32,768 | 8,192 |
+| gemini-3.5-flash | 1,048,576 | 65,536 |
+| gemini-3.1-pro-preview | 1,048,576 | 65,536 |
+| gemini-3.1-flash-lite | 1,048,576 | 65,536 |
 
 ## Estimating Tokens
 
@@ -169,7 +168,7 @@ final tracker = TokenTracker();
 final response = await ai.chat('Hello');
 tracker.track(response.usage);
 
-// GPT-4-turbo pricing example
+// Pricing example (check your provider's current rates)
 final cost = tracker.estimateCost(0.01, 0.03); // $/1K tokens
 print('Estimated cost: \$${cost.toStringAsFixed(4)}');
 ```

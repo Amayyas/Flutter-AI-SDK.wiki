@@ -2,6 +2,21 @@
 
 All notable changes to Flutter AI SDK are documented here.
 
+## [1.1.0] - 2026-07-06
+
+### 🔄 Model Refresh
+
+- **Updated default models** to current generations:
+  - OpenAI: `gpt-5.5` (was `gpt-4-turbo`)
+  - Anthropic: `claude-opus-4-8` (was `claude-3-5-sonnet-latest`)
+  - Google AI: `gemini-3.5-flash` (was `gemini-1.5-pro`)
+- **Updated model context limits** in `ModelContextLimits` (GPT-5.x, Claude 4/5, Gemini 3.x)
+- **Anthropic provider**:
+  - Never sends `temperature` and `top_p` together (rejected by Claude 4+)
+  - Maps the `refusal` and `model_context_window_exceeded` stop reasons
+- **Documentation** (README + wiki) updated to current model IDs
+- **Dependencies** upgraded (`mime` 2.x, `rxdart` 0.28, `flutter_lints` 6)
+
 ## [1.0.0] - 2024-XX-XX
 
 ### 🎉 Initial Release
