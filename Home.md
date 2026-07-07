@@ -2,7 +2,7 @@
 
 Welcome to the Flutter AI SDK wiki! This is the official documentation for the unified Flutter/Dart wrapper for AI APIs.
 
-![Version](https://img.shields.io/badge/version-1.1.0-blue.svg)
+![Version](https://img.shields.io/badge/version-1.2.0-blue.svg)
 ![Flutter](https://img.shields.io/badge/Flutter-3.10+-blue.svg)
 ![Dart](https://img.shields.io/badge/Dart-3.0+-blue.svg)
 

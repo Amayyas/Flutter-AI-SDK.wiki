@@ -8,6 +8,7 @@ Flutter AI SDK supports multiple AI providers through a unified interface.
 enum AIProvider {
   openai,    // OpenAI (GPT-5.5, GPT-5.4, etc.)
   anthropic, // Anthropic (Claude Opus, Sonnet, Haiku)
+  ollama,    // Ollama (local models)
   googleAI,  // Google AI (Gemini)
 }
 ```
@@ -245,3 +246,41 @@ final response = await ai.chat('Summarize this: $doc');
 - [Anthropic Provider](Anthropic-Provider) - Detailed Anthropic guide
 - [Google AI Provider](Google-AI-Provider) - Detailed Google AI guide
 - [Configuration](Configuration) - Configuration options
+
+---
+
+## Ollama Provider (local models)
+
+Run open models locally through an [Ollama](https://ollama.com) server —
+no API key, no cloud.
+
+### Setup
+
+```dart
+final ai = FlutterAI(
+  provider: AIProvider.ollama,
+  config: AIConfig(
+    apiKey: '', // not required
+    model: 'llama3.1',
+    // baseUrl: 'http://192.168.1.10:11434/api', // remote server
+  ),
+);
+```
+
+### Supported Models
+
+Any model available in your local Ollama library. Popular choices:
+
+| Model | Best For |
+|-------|----------|
+| `llama3.1` | General use, tools |
+| `deepseek-r1` | Reasoning |
+| `qwen3-coder` | Coding |
+| `gemma3` | Lightweight setups |
+
+### Notes
+
+- Streaming uses Ollama's native NDJSON protocol
+- Tools use the OpenAI function schema
+- Vision models (e.g. `llama3.2-vision`) accept base64 images
+- JSON mode via `responseFormat: JsonResponseFormat()`

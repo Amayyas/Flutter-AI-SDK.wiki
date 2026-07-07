@@ -2,6 +2,23 @@
 
 All notable changes to Flutter AI SDK are documented here.
 
+## [1.2.0] - 2026-07-07
+
+### 🏗️ Architecture Overhaul & New Features
+
+- **Architecture** - full restructuring into one-class-per-file modules:
+  - `config/`, `models/content/`, `models/tools/` split up
+  - One folder per provider with a dedicated wire-format mapper class
+  - `BaseProvider` owns the shared streaming loop (template method)
+  - New `ProviderRegistry` factory (supports custom provider registration)
+- **Tool Runner** - automatic agentic tool-calling loop (`ToolRunner`,
+  `ExecutableTool`): parallel execution, error feedback, iteration budget
+- **Ollama provider** - run local models (Llama, Qwen, Gemma...) with
+  streaming, tools, JSON mode and vision; no API key required
+- **Anthropic** - consecutive same-role messages are merged (required for
+  parallel tool results)
+- Dependencies upgraded for Flutter 3.44
+
 ## [1.1.0] - 2026-07-06
 
 ### 🔄 Model Refresh

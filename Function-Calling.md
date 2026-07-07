@@ -393,3 +393,37 @@ final emailTool = Tool(
 
 - [API-Tools](API-Tools) - Full API reference
 - [Example-Function-Calling](Example-Function-Calling) - Complete example
+
+---
+
+## Tool Runner (automatic execution)
+
+Instead of handling `tool_calls` manually, let `ToolRunner` drive the loop:
+it executes every requested tool, feeds results back to the model and stops
+when the model produces a final answer.
+
+```dart
+final runner = ToolRunner.create(
+  provider: AIProvider.anthropic,
+  config: AIConfig(apiKey: 'sk-ant-...'),
+  tools: [
+    ExecutableTool(
+      definition: weatherTool,
+      executor: (args) async => fetchWeather(args['location'] as String),
+    ),
+  ],
+  maxIterations: 5,
+);
+
+final result = await runner.run('What is the weather in Paris?');
+print(result.text);       // Final answer
+print(result.iterations); // Tool rounds executed
+print(result.messages);   // Full transcript
+```
+
+Behavior:
+
+- Tool calls within one model turn run **in parallel**
+- A failing executor is reported to the model as an error result
+- The loop throws `ToolRunnerException` after `maxIterations` rounds
+- `onToolCall` / `onToolResult` callbacks allow logging/observability
