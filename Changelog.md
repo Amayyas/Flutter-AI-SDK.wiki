@@ -2,6 +2,16 @@
 
 All notable changes to Flutter AI SDK are documented here.
 
+## [1.4.0] - 2026-07-08
+
+### 💾 Prompt Caching & 📄 Documents
+
+- **Prompt caching** - `AIConfig.promptCaching` (`PromptCaching`, TTL 5 min /
+  1 h) : `cache_control` explicite chez Anthropic ; compteurs de cache parsés
+  partout (`Usage.cachedTokens`, nouveau `Usage.cacheWriteTokens`)
+- **Documents** - `DocumentContent` fonctionne sur tous les providers cloud :
+  sources URL chez Anthropic, blocs `file` base64 chez OpenAI
+
 ## [1.3.0] - 2026-07-08
 
 ### 🧱 Structured Outputs & 🔢 Token Counting

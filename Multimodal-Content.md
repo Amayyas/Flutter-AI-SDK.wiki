@@ -317,3 +317,14 @@ try {
 - [Messages and Content](Messages-and-Content) - Message structure
 - [Providers](Providers) - Provider capabilities
 - [Example-Image-Analysis](Example-Image-Analysis) - Complete example
+
+---
+
+## Document Support by Provider
+
+| Provider | Base64 (PDF...) | URL |
+|----------|:---------------:|:---:|
+| Anthropic | ✅ | ✅ |
+| Google AI | ✅ | ✅ |
+| OpenAI | ✅ | ⚠️ passed as a text reference |
+| Ollama | ❌ | ❌ |

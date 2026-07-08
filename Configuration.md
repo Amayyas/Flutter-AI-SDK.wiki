@@ -151,6 +151,22 @@ final fastConfig = baseConfig.copyWith(
 | 0.8 - 1.2 | Creative writing, brainstorming |
 | 1.3 - 2.0 | Very creative, experimental outputs |
 
+## Prompt Caching
+
+Enable provider-side caching of the repeated prompt prefix (up to ~90%
+cheaper on cached tokens):
+
+```dart
+AIConfig(
+  apiKey: '...',
+  promptCaching: PromptCaching(), // TTL 5 min (or PromptCacheTtl.oneHour)
+)
+```
+
+Anthropic uses explicit caching (driven by this setting); OpenAI and
+Google AI cache automatically — hits are reported in `usage.cachedTokens`
+in all cases, cache writes in `usage.cacheWriteTokens` (Anthropic).
+
 ## Structured Outputs
 
 `ResponseFormat.json(schema: ...)` guarantees the response matches your
