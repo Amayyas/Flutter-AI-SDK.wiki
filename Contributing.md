@@ -62,22 +62,25 @@ git checkout -b fix/your-bug-fix
 
 ### 1. Commit Your Changes
 
-Use clear, descriptive commit messages:
+Use clear, descriptive commit messages with the project's bracketed tags:
 
 ```bash
-git commit -m "feat: add support for audio content"
-git commit -m "fix: handle rate limit errors correctly"
-git commit -m "docs: update streaming documentation"
+git commit -m "[ADD] Ollama provider for locally hosted models"
+git commit -m "[FIX] Handle rate limit errors correctly"
+git commit -m "[UPDATE] Streaming documentation"
 ```
 
 ### Commit Message Format
 
-- `feat:` - New feature
-- `fix:` - Bug fix
-- `docs:` - Documentation only
-- `test:` - Adding tests
-- `refactor:` - Code refactoring
-- `chore:` - Maintenance tasks
+- `[ADD]` - New feature or file
+- `[UPDATE]` - Change to existing behavior or docs
+- `[FIX]` - Bug fix
+- `[STYLE]` - Formatting only
+- `[DELETE]` - Removal
+
+> ℹ️ The canonical contribution guide now lives in the repository:
+> [CONTRIBUTING.md](https://github.com/Amayyas/Flutter-AI-SDK/blob/main/CONTRIBUTING.md)
+> (architecture map, quality bar, PR process).
 
 ### 2. Push to Your Fork
 
