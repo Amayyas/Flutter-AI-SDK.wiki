@@ -2,6 +2,18 @@
 
 All notable changes to Flutter AI SDK are documented here.
 
+## [1.3.0] - 2026-07-08
+
+### 🧱 Structured Outputs & 🔢 Token Counting
+
+- **Structured outputs** - `ResponseFormat.json(schema: ...)` uses each
+  provider's native guaranteed-schema mechanism (OpenAI `json_schema` with
+  opt-in `strict`, Anthropic `output_config.format`, Gemini
+  `responseJsonSchema`, Ollama schema format)
+- **Token counting** - `FlutterAI.countTokens({message})` and
+  `BaseProvider.countTokens`: exact server-side counts on Anthropic and
+  Google AI, local estimation for OpenAI/Ollama
+
 ## [1.2.0] - 2026-07-07
 
 ### 🏗️ Architecture Overhaul & New Features

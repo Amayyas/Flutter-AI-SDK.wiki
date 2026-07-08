@@ -151,6 +151,25 @@ final fastConfig = baseConfig.copyWith(
 | 0.8 - 1.2 | Creative writing, brainstorming |
 | 1.3 - 2.0 | Very creative, experimental outputs |
 
+## Structured Outputs
+
+`ResponseFormat.json(schema: ...)` guarantees the response matches your
+JSON schema, using each provider's native mechanism:
+
+```dart
+responseFormat: ResponseFormat.json(
+  schema: {
+    'type': 'object',
+    'properties': {'name': {'type': 'string'}},
+    'required': ['name'],
+  },
+  strict: true, // strict validation (OpenAI)
+),
+```
+
+Without a schema, `ResponseFormat.json()` enables plain JSON mode
+(valid JSON, no schema guarantee; not supported by Anthropic).
+
 ## Model Recommendations
 
 ### OpenAI

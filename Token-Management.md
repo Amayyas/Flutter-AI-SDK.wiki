@@ -60,6 +60,16 @@ class Usage {
 | gemini-3.1-pro-preview | 1,048,576 | 65,536 |
 | gemini-3.1-flash-lite | 1,048,576 | 65,536 |
 
+## Exact Token Counting
+
+Since 1.3.0, `countTokens` returns **exact server-side counts** on
+Anthropic and Google AI (their native counting endpoints), and a local
+estimation on other providers:
+
+```dart
+final tokens = await ai.countTokens(message: 'My long prompt...');
+```
+
 ## Estimating Tokens
 
 ### Before Requests
