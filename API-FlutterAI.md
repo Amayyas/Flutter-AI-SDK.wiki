@@ -286,6 +286,66 @@ final vectors = await ai.embedBatch(['First doc', 'Second doc']);
 
 ---
 
+### submitBatch
+
+Submits requests as a new asynchronous batch job, typically at ~50% lower
+cost than synchronous calls. Throws `AIFeatureNotSupportedError` if the
+provider doesn't expose a batch API (only OpenAI and Anthropic do).
+
+```dart
+Future<BatchJob> submitBatch(List<BatchRequest> requests)
+```
+
+```dart
+final job = await ai.submitBatch([
+  BatchRequest(customId: 'q1', messages: [Message.user('...')], config: ai.config),
+]);
+```
+
+---
+
+### getBatchStatus
+
+Fetches the current status of a batch job.
+
+```dart
+Future<BatchJob> getBatchStatus(String batchId)
+```
+
+---
+
+### getBatchResults
+
+Fetches the results of a terminal batch job. Results are not guaranteed
+to come back in submission order — match them via `BatchResult.customId`.
+
+```dart
+Future<List<BatchResult>> getBatchResults(String batchId)
+```
+
+---
+
+### waitForBatchCompletion
+
+Polls a batch job until it reaches a terminal state, yielding every
+intermediate `BatchJob` with exponential backoff between polls.
+
+```dart
+Stream<BatchJob> waitForBatchCompletion(
+  String batchId, {
+  Duration initialInterval = const Duration(seconds: 5),
+  Duration maxInterval = const Duration(seconds: 60),
+})
+```
+
+```dart
+await for (final status in ai.waitForBatchCompletion(job.id)) {
+  print(status.status);
+}
+```
+
+---
+
 ### dispose
 
 Releases resources.
