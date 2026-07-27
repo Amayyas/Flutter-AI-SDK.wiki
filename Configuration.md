@@ -167,6 +167,34 @@ Anthropic uses explicit caching (driven by this setting); OpenAI and
 Google AI cache automatically — hits are reported in `usage.cachedTokens`
 in all cases, cache writes in `usage.cacheWriteTokens` (Anthropic).
 
+## Thinking / Reasoning
+
+Surface the model's intermediate reasoning where the provider exposes it:
+
+```dart
+AIConfig(
+  apiKey: '...',
+  thinking: ThinkingConfig(effort: ThinkingEffort.high), // low | medium | high, optional
+)
+```
+
+```dart
+final response = await ai.chat('...');
+print(response.thinking); // reasoning text, or null if none was produced
+print(response.text);     // the final answer
+
+await for (final chunk in ai.streamChat('...')) {
+  if (chunk.isThinkingDelta) { /* reasoning delta */ }
+  if (chunk.isDelta) { /* final answer delta */ }
+}
+```
+
+Supported by Anthropic (adaptive extended thinking), Google AI (thought
+summaries) and DeepSeek (`reasoning_content`); ignored by every other
+provider. `effort` is ignored by DeepSeek (on/off only). Thinking output
+is informational only — it's surfaced on the response but isn't replayed
+back to the model on later turns.
+
 ## Structured Outputs
 
 `ResponseFormat.json(schema: ...)` guarantees the response matches your

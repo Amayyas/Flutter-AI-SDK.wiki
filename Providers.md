@@ -27,6 +27,7 @@ enum AIProvider {
 | Function Calling | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Streaming | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | JSON Mode | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Thinking/Reasoning | ❌ | ✅ | ✅ | ❌ | ❌ | ✅ | ❌ |
 
 Mistral, xAI, DeepSeek and OpenRouter all expose an OpenAI-compatible chat
 completions API, so they share a single `OpenAICompatibleProvider`
