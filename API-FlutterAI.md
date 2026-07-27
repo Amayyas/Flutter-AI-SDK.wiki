@@ -256,6 +256,36 @@ ai.clearContext();
 
 ---
 
+### embed
+
+Generates an embedding vector for a single text. Throws
+`AIFeatureNotSupportedError` if the provider doesn't expose an embeddings
+API (only OpenAI, Google AI, Ollama and Mistral currently do).
+
+```dart
+Future<List<double>> embed(String text, {String? model})
+```
+
+```dart
+final vector = await ai.embed('The quick brown fox');
+```
+
+---
+
+### embedBatch
+
+Generates one embedding vector per input text, in a single request.
+
+```dart
+Future<List<List<double>>> embedBatch(List<String> texts, {String? model})
+```
+
+```dart
+final vectors = await ai.embedBatch(['First doc', 'Second doc']);
+```
+
+---
+
 ### dispose
 
 Releases resources.
