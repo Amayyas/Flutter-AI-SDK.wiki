@@ -17,6 +17,7 @@
 * [Messages & Content](Messages-and-Content)
 * [Streaming](Streaming)
 * [Context Management](Context-Management)
+* [Persistence](Persistence)
 
 ---
 

@@ -323,6 +323,7 @@ Future<void> contextExample() async {
 
 ## Related
 
+- [Persistence](Persistence) - Save and restore conversations across restarts
 - [Messages and Content](Messages-and-Content) - Message types
 - [Token Management](Token-Management) - Token counting
 - [API-ContextManager](API-ContextManager) - Full API reference

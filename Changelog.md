@@ -2,6 +2,18 @@
 
 All notable changes to Flutter AI SDK are documented here.
 
+## [1.5.0] - 2026-07-11
+
+### 🗄️ Conversation Persistence
+
+- **`Memory`** interface wired up to `ContextManager`/`FlutterAI` -
+  `attachMemory`/`detachMemory` (auto-save) and
+  `saveConversation`/`loadConversation` (one-shot)
+- New **`JsonFileMemory`** (native file storage, web-safe stub) and
+  **`ConversationSummary`** (via `Memory.listSummaries`)
+- Fixed `Conversation`/`Message` round-trip bugs affecting persistence:
+  `updatedAt`, audio/document content, base64 image `detail`
+
 ## [1.4.0] - 2026-07-08
 
 ### 💾 Prompt Caching & 📄 Documents
