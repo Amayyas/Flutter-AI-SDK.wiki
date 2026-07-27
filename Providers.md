@@ -6,23 +6,32 @@ Flutter AI SDK supports multiple AI providers through a unified interface.
 
 ```dart
 enum AIProvider {
-  openai,    // OpenAI (GPT-5.5, GPT-5.4, etc.)
-  anthropic, // Anthropic (Claude Opus, Sonnet, Haiku)
-  ollama,    // Ollama (local models)
-  googleAI,  // Google AI (Gemini)
+  openai,      // OpenAI (GPT-5.5, GPT-5.4, etc.)
+  anthropic,   // Anthropic (Claude Opus, Sonnet, Haiku)
+  ollama,      // Ollama (local models)
+  googleAI,    // Google AI (Gemini)
+  mistral,     // Mistral AI (Mistral Large, Medium, Small...)
+  xai,         // xAI (Grok family)
+  deepseek,    // DeepSeek (DeepSeek-V, DeepSeek-R...)
+  openrouter,  // OpenRouter (unified routing across many models)
 }
 ```
 
 ## Provider Comparison
 
-| Feature | OpenAI | Anthropic | Google AI |
-|---------|:------:|:---------:|:---------:|
-| Text Generation | ✅ | ✅ | ✅ |
-| Vision (Images) | ✅ | ✅ | ✅ |
-| Audio Input | ✅ | ❌ | ✅ |
-| Function Calling | ✅ | ✅ | ✅ |
-| Streaming | ✅ | ✅ | ✅ |
-| JSON Mode | ✅ | ✅ | ✅ |
+| Feature | OpenAI | Anthropic | Google AI | Mistral | xAI | DeepSeek | OpenRouter |
+|---------|:------:|:---------:|:---------:|:-------:|:---:|:--------:|:----------:|
+| Text Generation | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Vision (Images) | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
+| Audio Input | ✅ | ❌ | ✅ | ❌ | ❌ | ❌ | ❌ |
+| Function Calling | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Streaming | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| JSON Mode | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+Mistral, xAI, DeepSeek and OpenRouter all expose an OpenAI-compatible chat
+completions API, so they share a single `OpenAICompatibleProvider`
+implementation (and the same request/response mapper as the OpenAI
+provider) — only the endpoint, default model and capability set differ.
 
 ## OpenAI Provider
 
@@ -284,3 +293,122 @@ Any model available in your local Ollama library. Popular choices:
 - Tools use the OpenAI function schema
 - Vision models (e.g. `llama3.2-vision`) accept base64 images
 - JSON mode via `responseFormat: JsonResponseFormat()`
+
+---
+
+## Mistral AI Provider
+
+### Setup
+
+```dart
+final ai = FlutterAI(
+  provider: AIProvider.mistral,
+  config: AIConfig(
+    apiKey: '...',
+    model: 'mistral-large-latest',
+  ),
+);
+```
+
+### Supported Models
+
+| Model | Context | Vision | Best For |
+|-------|---------|:------:|----------|
+| `mistral-large-latest` | 262K | ✅ | Flagship, general use |
+
+### Get API Key
+
+🔗 [console.mistral.ai](https://console.mistral.ai/)
+
+---
+
+## xAI Provider (Grok)
+
+### Setup
+
+```dart
+final ai = FlutterAI(
+  provider: AIProvider.xai,
+  config: AIConfig(
+    apiKey: '...',
+    model: 'grok-4.5',
+  ),
+);
+```
+
+### Supported Models
+
+| Model | Context | Vision | Best For |
+|-------|---------|:------:|----------|
+| `grok-4.5` | 500K | ✅ | Flagship, general use |
+
+### Get API Key
+
+🔗 [console.x.ai](https://console.x.ai/)
+
+---
+
+## DeepSeek Provider
+
+### Setup
+
+```dart
+final ai = FlutterAI(
+  provider: AIProvider.deepseek,
+  config: AIConfig(
+    apiKey: '...',
+    model: 'deepseek-v4-flash',
+  ),
+);
+```
+
+### Supported Models
+
+| Model | Context | Vision | Best For |
+|-------|---------|:------:|----------|
+| `deepseek-v4-flash` | 1M | ❌ | Fast, cost-effective |
+
+### Notes
+
+- Base URL has no `/v1` segment: `https://api.deepseek.com`
+- No vision support
+- Reasoning-oriented fields (`thinking`, `reasoning_effort`,
+  `reasoning_content`) aren't specially handled — they're either omitted
+  from the request or silently ignored in the response
+
+### Get API Key
+
+🔗 [platform.deepseek.com/api_keys](https://platform.deepseek.com/api_keys)
+
+---
+
+## OpenRouter Provider
+
+Routes requests to a wide range of underlying models through a single
+OpenAI-compatible API.
+
+### Setup
+
+```dart
+final ai = FlutterAI(
+  provider: AIProvider.openrouter,
+  config: AIConfig(
+    apiKey: '...',
+    model: 'openrouter/auto', // or any model slug from openrouter.ai/models
+    headers: {
+      'HTTP-Referer': 'https://your-app.example.com', // optional attribution
+      'X-OpenRouter-Title': 'Your App Name',            // optional attribution
+    },
+  ),
+);
+```
+
+### Notes
+
+- Vision and other capabilities depend on the routed model and aren't
+  guaranteed by the SDK's declared capabilities
+- `openrouter/auto` picks a model automatically per request
+
+### Get API Key
+
+🔗 [openrouter.ai/keys](https://openrouter.ai/keys)

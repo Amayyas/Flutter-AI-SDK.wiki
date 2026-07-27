@@ -2,6 +2,18 @@
 
 All notable changes to Flutter AI SDK are documented here.
 
+## [1.6.0] - 2026-07-27
+
+### 🔌 More Providers
+
+- **New providers** - Mistral AI, xAI (Grok), DeepSeek and OpenRouter, all
+  implemented as thin subclasses of a new `OpenAICompatibleProvider` base
+  that reuses the OpenAI wire-format mapper (they all expose an
+  OpenAI-compatible chat completions API)
+- `AIResponse.provider` is now correctly tagged per provider instead of
+  always defaulting to `AIProvider.openai`
+- DeepSeek's base URL has no `/v1` segment (`https://api.deepseek.com`)
+
 ## [1.5.0] - 2026-07-11
 
 ### 🗄️ Conversation Persistence
